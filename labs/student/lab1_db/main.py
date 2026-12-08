@@ -141,9 +141,9 @@ def update_memo(memo_id: int, memo: MemoUpdate, db: Session = Depends(get_db)):
     db_memo = db.query(Memo).filter(Memo.id == memo_id).first()
     if db_memo is None:
         raise HTTPException(status_code=404, detail="메모를 찾을 수 없습니다")
-    if memo.title is None:
+    if memo.title is not None:
         db_memo.title = memo.title
-    if memo.content is None:
+    if memo.content is not None:
         db_memo.content = memo.content
     db.commit()
     db.refresh(db_memo)

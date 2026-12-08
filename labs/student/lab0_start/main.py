@@ -50,7 +50,7 @@ async def about():
 @app.get("/")
 async def read_root(request: Request):
     # ===== TODO: 이 부분을 완성하세요 (위 설명의 순서를 따라가세요) =====
-    return templates.TemplateResponse(request, "home.html", {"app_name": "마이 메모 앱", "today": today})
+    return templates.TemplateResponse(request, "home.html", {"app_name": "마이 메모 앱"})
 
 # ---------------------------------------------------------------
 # [STEP 3] 경로 매개변수 + 쿼리 매개변수
